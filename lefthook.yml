@@ -1,0 +1,7 @@
+pre-commit:
+  jobs:
+    - run: bun run fix
+      glob: "*.{js,jsx,ts,tsx,json,jsonc,css}"
+      stage_fixed: true
+    - run: bun run typecheck
+      stage_fixed: true

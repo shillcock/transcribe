@@ -1,0 +1,66 @@
+---
+description: Git Operations Rules - Explicit File Management
+globs: "**/*"
+alwaysApply: true
+---
+
+# Git Operations Rules
+
+## File Staging Rules
+
+**CRITICAL**: Never use `git add .` or `git add -A` or `git add --all`.
+
+### Required Approach
+
+Always add files explicitly by:
+- **Individual files**: `git add path/to/file.ts`
+- **By directory**: `git add src/auth/` (adds all files in that directory)
+- **Multiple specific files**: `git add file1.ts file2.ts file3.ts`
+- **Pattern matching**: `git add '*.ts'` (if you need to add all TypeScript files)
+
+### Why This Rule Exists
+
+1. **Intentional commits**: Forces explicit decision about what goes into each commit
+2. **Avoid accidental additions**: Prevents staging unwanted files (logs, temp files, etc.)
+3. **Better commit hygiene**: Makes it easier to create atomic, focused commits
+4. **Review before commit**: Encourages reviewing changes before staging
+
+### Examples
+
+✅ **Good**:
+```bash
+git add src/auth/forms/login-form.tsx
+git add src/auth/forms/register-form.tsx
+git add docs/ai/auth-implementation-plan.md
+```
+
+✅ **Also Good** (adding entire directory):
+```bash
+git add src/auth/
+git add docs/ai/
+```
+
+✅ **Also Good** (multiple specific files):
+```bash
+git add package.json bun.lock
+git add pb/pb_hooks/auth-rate-limit.pb.js scripts/test-phase-12-registration.ts
+```
+
+❌ **Never Do This**:
+```bash
+git add .
+git add -A
+git add --all
+```
+
+### When Reviewing Changes
+
+Before staging, always:
+1. Run `git status` to see what changed
+2. Review the diff with `git diff`
+3. Stage files intentionally based on logical groupings
+4. Create focused, atomic commits
+
+### Exception
+
+The only acceptable exception is when explicitly cleaning up the entire working directory for a fresh start, but even then, prefer `git add -u` (update tracked files) over `git add .` if you only want to stage modifications to tracked files.

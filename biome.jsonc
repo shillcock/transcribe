@@ -1,0 +1,73 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/core", "ultracite/react"],
+  "javascript": {
+    "globals": [
+      "onRecordAuthRequest",
+      "onRecordCreateRequest",
+      "onBeforeServe",
+      "BadRequestError",
+      "cronAdd",
+      "$os",
+      "migrate",
+      "routerUse"
+    ]
+  },
+  "overrides": [
+    {
+      "includes": ["src/types/pocketbase.ts", "src/components/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noEnum": "off"
+          },
+          "suspicious": {
+            "noExplicitAny": "off"
+          },
+          "performance": {
+            "noNamespaceImport": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["pb/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": "off"
+          },
+          "complexity": {
+            "noExcessiveCognitiveComplexity": "off"
+          },
+          "suspicious": {
+            "noVar": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveCognitiveComplexity": "off"
+          },
+          "style": {
+            "useForOf": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/components/ui/**"],
+      "linter": {
+        "rules": {
+          "nursery": {
+            "noReactForwardRef": "warn"
+          }
+        }
+      }
+    }
+  ]
+}
